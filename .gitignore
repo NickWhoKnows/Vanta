@@ -1,0 +1,21 @@
+# Build output
+/src/version.h
+/build/
+/out/
+compile_commands.json
+.cache/
+
+# Model weights
+*.gguf
+*.bin
+*.safetensors
+/model/*
+!/model/README.md
+
+# Editors / OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store

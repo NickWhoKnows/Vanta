@@ -1,0 +1,21 @@
+# For editors using clangd instead of the Microsoft C/C++ extension.
+# compile_commands.json at the repo root is a symlink CMake refreshes on every configure.
+CompileFlags:
+  CompilationDatabase: .
+Diagnostics:
+  UnusedIncludes: Strict
+---
+# Headers have no compile command of their own and clangd borrows one from a nearby
+# source file. Force C++20 for vanta headers so they never get parsed as C.
+If:
+  PathMatch: (src|tools|tests)/.*\.h
+CompileFlags:
+  Add: [-xc++-header, -std=c++20]
+  Remove: [-std=*]
+---
+# Don't nag about style in vendored code.
+If:
+  PathMatch: include/ggml/.*
+Diagnostics:
+  Suppress: "*"
+  UnusedIncludes: None
